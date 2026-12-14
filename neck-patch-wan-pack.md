@@ -1,4 +1,52 @@
-# Neck Patch — Wan 3.0 Recreate Pack (480p diagnostic)
+# Neck Patch — Recreate Pack (Seedance 2.5 primary, Wan 3.0 fallback)
+
+## ⚡ SEEDANCE 2.5 RUN (use this one)
+
+Why it beats Wan here:
+- **Native audio:** voice, room tone and SFX come out of the same render. No separate voice pass, no ElevenLabs fix.
+- **480p = draft.** Cheap test, and a winning draft finalizes straight to 1080p (`draft_job_id`) without a re-roll.
+- **Takes the reference MP4 directly** as a `video_references` input, so it copies the motion and pacing. No Gemini middleman needed for the hook.
+- 4–30s in one shot, so the full 28s ad can come out of one render.
+
+### Settings
+- model: `seedance_2_5`
+- mode: `omni_reference`
+- resolution: `480p` (auto-draft)
+- aspect_ratio: `9:16`
+- duration: `28` (or match the reference length)
+- generate_audio: `true`
+- medias:
+  - reference MP4 → `video_references` (@Video 1)
+  - GPT avatar image (step 1 below) → `image_references` (@Image 1)
+  - neck patch product photo → `image_references` (@Image 2)
+
+### Prompt (paste as is, edit the [BRACKETS])
+> Recreate @Video 1 shot for shot: same cuts, timing, camera angles, framing, zooms, gestures, pacing and energy. Raw vertical iPhone front-camera UGC for TikTok, handheld micro-shake, natural window light, no beauty filter, real skin texture.
+>
+> Talent: the woman from @Image 1, keeping her identity, hair, outfit and background throughout. Product: the hydrogel neck patch from @Image 2. A clear/peach curved strip that sits along the front of the neck under the jawline. Keep its shape, color and box packaging exact.
+>
+> Beat by beat, following @Video 1's structure:
+> 0–2s: close to the camera, she pulls the skin on her neck down slightly with two fingers and says, half laughing, "Nobody told me your neck ages before your face." Fast punch-in zoom with a bass hit.
+> 2–6s: she tilts her chin up to show soft neck lines. "I was doing everything for my face and ignoring this."
+> 6–12s: she peels a patch off its film (crisp ASMR peel sound) and smooths it along her neck with her fingertips. "So I put these on before bed. Ten seconds."
+> 12–18s: quick bright flash cut to the next morning, same room, softer light. Tight close-up as she slowly peels the patch off. The music drops out, only the slow peel sound. "Okay... look at that."
+> 18–24s: she runs her fingers along a smoother-looking neck, smiling, with a soft shimmer sound. "It's so much smoother. I'm obsessed."
+> 24–28s: she holds the box up to the lens, and a pop sound lands as it enters the frame. "They're on TikTok Shop. Grab them while they're on sale."
+>
+> Audio: her natural, slightly excited American voice, conversational, close-mic phone audio. Low lo-fi music bed under the voice, which cuts out for the morning peel and comes back on the reveal. Sound effects: bass hit, whoosh on the zoom, sticker peel, clock tick into a chime on the morning transition, shimmer, pop.
+> No on-screen text, no subtitles, no logos other than the product box.
+
+(If @Video 1's script or beats differ from this, keep @Video 1's structure and dialogue rhythm and only change the product lines to the neck patch.)
+
+### Loop
+1. Render 480p. Check: hook timing vs @Video 1, readable neck, exact patch shape, a voice that sounds human.
+2. Fix the prompt, not the dice. List what's off and edit only those beats.
+3. Winner → finalize with `draft_job_id` → 1080p.
+4. Add captions in CapCut (section 6). Seedance's audio already covers the SFX, so only add captions and the trending sound bed if the native music is weak.
+
+---
+
+# Wan 3.0 fallback (original pack)
 
 Reference: https://vm.tiktok.com/ZN8XMrhGf/
 Status: NOT rendered. Higgsfield = 0 credits. TikTok blocked from this session, so the reference wasn't analyzed.
